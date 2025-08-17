@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogos Vorazes: 
+O Renascimento - 76º Massacre Quaternário</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&family=Oswald:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-black: #0B0B0C;
+            --gold: #D4AF37;
+            --ember: #C76B24;
+            --light-text: #ECECEC;
+            --danger: #8C1C13;
+            --dark-gray: #1A1A1A;
+            --medium-gray: #2D2D2D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--deep-black);
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: var(--ember);
+        }
+
+        h3 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: none;
+            font-size: 1.8rem;
+            color: var(--light-text);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--ember);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(11, 11, 12, 0.9);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        header.scrolled {
+            background-color: rgba(11, 11, 12, 0.98);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(11, 11, 12, 0.7), rgba(11, 11, 12, 0.7)), url('https://images.unsplash.com/photo-1518709766631-a6a7f45921cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h2 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            font-size: 2rem;
+            color: var(--light-text);
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            font-family: 'EB Garamond', serif;
+            font-style: italic;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 0 10px;
+            border-radius: 4px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--gold);
+            color: var(--deep-black);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--gold);
+            color: var(--deep-black);
+        }
+
+        .btn-disabled {
+            background-color: var(--medium-gray);
+            color: var(--light-text);
+            border: 2px solid var(--medium-gray);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .legal-notice {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(236, 236, 236, 0.6);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Cards */
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background-color: var(--dark-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            width: 350px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            text-align: center;
+            padding: 20px 0;
+            color: var(--gold);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: var(--gold);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 100%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            padding-right: calc(50% + 30px);
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            padding-left: calc(50% + 30px);
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--ember);
+            transform: translateX(-50%);
+            border: 3px solid var(--gold);
+        }
+
+        .timeline-content {
+            background-color: var(--dark-gray);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .timeline-content h3 {
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+
+        /* Rules Section */
+        .rules-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .rules-column {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+
+        .rules-list {
+            list-style: none;
+        }
+
+        .rules-list li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .rules-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        /* Districts Section */
+        .districts-filter {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 8px 15px;
+            background-color: var(--dark-gray);
+            border: 1px solid var(--gold);
+            color: var(--light-text);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--gold);
+            color: var(--deep-black);
+        }
+
+        .district-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .district-card {
+            background-color: var(--dark-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            border-left: 4px solid var(--gold);
+        }
+
+        .district-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: rgba(212, 175, 55, 0.1);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .district-emoji {
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .district-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+        }
+
+        .district-specialty {
+            font-size: 0.9rem;
+            color: rgba(236, 236, 236, 0.7);
+            margin-top: 5px;
+        }
+
+        .families-list {
+            padding: 15px;
+        }
+
+        .family-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
+        }
+
+        .family-item:last-child {
+            border-bottom: none;
+        }
+
+        .family-name {
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .family-desc {
+            font-size: 0.9rem;
+            color: rgba(236, 236, 236, 0.7);
+            font-style: italic;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 15px 20px;
+            background-color: var(--dark-gray);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .faq-question.active::after {
+            content: '-';
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background-color: rgba(26, 26, 26, 0.5);
+        }
+
+        .faq-answer.open {
+            padding: 15px 20px;
+            max-height: 500px;
+        }
+
+        /* Signup Section */
+        .signup-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--dark-gray);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--medium-gray);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+            color: var(--light-text);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .form-note {
+            font-size: 0.9rem;
+            color: rgba(236, 236, 236, 0.7);
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            margin: 0 15px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--medium-gray);
+            border-radius: 50%;
+            margin: 0 10px;
+            color: var(--gold);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--gold);
+            color: var(--deep-black);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: rgba(236, 236, 236, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                padding-left: 80px;
+                padding-right: 0;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            nav {
+                width: 100%;
+            }
+
+            nav ul {
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .btn {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+                max-width: 250px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .logo {
+                margin-bottom: 0;
+                height: 40px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--deep-black);
+                padding: 15px 0;
+                border-top: 1px solid rgba(212, 175, 55, 0.2);
+            }
+
+            nav.active ul {
+                flex-direction: column;
+            }
+
+            nav.active ul li {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                min-height: 600px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .card {
+                width: 100%;
+            }
+
+            .rules-column {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="header-container">
+            <img src="logo.png" alt="Jogos Vorazes: O Renascimento" class="logo">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#hero">Início</a></li>
+                    <li><a href="#about">O RPG</a></li>
+                    <li><a href="#massacre">Massacre 76</a></li>
+                    <li><a href="#how-it-works">Como Funciona</a></li>
+                    <li><a href="#rules">Regras</a></li>
+                    <li><a href="#vacancies">Sistema de Vagas</a></li>
+                    <li><a href="#districts">Distritos & Famílias</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>Jogos Vorazes: O Renascimento</h1>
+            <h2>76º Massacre Quaternário</h2>
+            <p>O silêncio de Panem está se rompendo. A arena voltará a abrir seus portões — e desta vez, só a astúcia poderá salvá-lo.</p>
+            <div class="hero-buttons">
+                <a href="#signup" class="btn btn-primary btn-disabled" title="Aguarde a abertura">Inscrições: Em breve</a>
+            </div>
+            <div class="legal-notice">
+                Projeto de fã. Não afiliado a Suzanne Collins, Lionsgate ou parceiros oficiais.
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>O Retorno dos Jogos</h2>
+            </div>
+            <div class="container">
+                <p>Décadas após a rebelião, a Capital anuncia a volta da arena. O 76º Jogos Vorazes: O Renascimento ressurge como um Massacre Quaternário — uma edição especial criada para testar os limites de Panem. Intrigas políticas, alianças frágeis e escolhas mortais definirão quem vive… e quem cai.</p>
+            </div>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon">🌍</div>
+                    <div class="card-content">
+                        <h3>Universo</h3>
+                        <p>Inspirado em Panem (livros/filmes), em formato RPG narrativo. Reviva a atmosfera dos Jogos Vorazes com personagens originais em um novo capítulo da história.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💻</div>
+                    <div class="card-content">
+                        <h3>Plataforma</h3>
+                        <p>Exclusivamente no Discord (distritos, arena, capital e etc). Uma experiência imersiva com canais temáticos e interação em tempo real.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎭</div>
+                    <div class="card-content">
+                        <h3>Participação</h3>
+                        <p>Jogadores criam personagens originais (distritos/capital), com famílias canônicas ou novas (mediante aprovação). Desenvolva sua história e estratégia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Massacre Section -->
+    <section id="massacre" class="bg-dark">
+        <div class="container">
+            <div class="section-title">
+                <h2>O Massacre Quaternário</h2>
+                <h3>Edição 76 — regras cruéis, espetáculo total.</h3>
+            </div>
+            <div class="container">
+                <p>Para marcar o retorno, esta edição altera o equilíbrio de forças: cada distrito envia 2 tributos (1 homem, 1 mulher) — 24 no total. A arena muda diariamente, com desastres, mutos e armadilhas. Não há múltiplos vencedores: se mais de um tributo estiver vivo no final, a Capital encerra o jogo sem ganhadores.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>Como Funciona</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Pré-jogo</h3>
+                        <p>No Discord: briefing, regras, revisão de fichas, divisão por distritos/capital. Prepare seu personagem e estabeleça relações antes da arena.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Treinos & Entrevistas</h3>
+                        <p>Atividades guiadas, mini-desafios, relações políticas. Mostre suas habilidades e conquiste patrocinadores antes dos Jogos começarem.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Início da Arena</h3>
+                        <p>Abertura oficial, mapa básico revelado, primeiros eventos. O Cornucópio espera - quem sobreviverá aos primeiros minutos?</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Eventos Diários</h3>
+                        <p>A cada "dia de jogo" a staff dispara: clima, armadilhas, mutos, missões. A arena nunca é estática - adapte-se ou morra.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Final</h3>
+                        <p>A Capital força o encontro. Apenas um sai vencedor. Quando restarem poucos, a arena se fecha para o confronto final.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="container" style="margin-top: 50px; max-width: 800px;">
+                <h3 style="text-align: center; color: var(--gold);">Sistema de Jogo</h3>
+                <p style="text-align: center;">Sistema misto narrativo + testes (dados/checks internos da staff). Ações arriscadas exigem testes de Força, Agilidade, Resistência, Inteligência, Furtividade. Ferimentos acumulam penalidades. "Godmodding" e metagame são proibidos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules">
+        <div class="container">
+            <div class="section-title">
+                <h2>Regras</h2>
+            </div>
+            <div class="rules-container">
+                <div class="rules-column">
+                    <h3>Conduta</h3>
+                    <ul class="rules-list">
+                        <li>Respeito entre jogadores; conteúdo sensível só com consentimento e tags.</li>
+                        <li>Proibido metagame, powerplay, godmodding.</li>
+                        <li>Acate decisões da staff; recurso em canal próprio.</li>
+                        <li>Personagens devem agir de acordo com suas características e contexto.</li>
+                        <li>Atividade mínima exigida (serão definidos prazos para ações).</li>
+                    </ul>
+                </div>
+                <div class="rules-column">
+                    <h3>Mecânicas</h3>
+                    <ul class="rules-list">
+                        <li>Vida e Ferimentos: leve, moderado, grave; efeitos nas ações.</li>
+                        <li>Recursos: água, comida, abrigo, remédios; falta gera desvantagens.</li>
+                        <li>Eventos da Capital: desastres/mutos podem mudar áreas seguras.</li>
+                        <li>Patrocinadores: podem enviar itens com base em desempenho.</li>
+                        <li>Morte: personagens mortos saem do jogo (podem criar novos para próxima edição).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vacancies Section -->
+    <section id="vacancies">
+        <div class="container">
+            <div class="section-title">
+                <h2>Vagas & Famílias</h2>
+            </div>
+            <div class="container">
+                <p>Você poderá escolher entre famílias canônicas do universo ou famílias fixas criadas para cada distrito. Também é possível criar uma família original, desde que a história seja enviada e aprovada pela staff.</p>
+                <p>Será liberado dois personagens por pessoa (tendo em vista a possibilidade alta de falecimento). As inscrições ainda não abriram; este é o guia oficial para você preparar sua linhagem.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Districts Section -->
+    <section id="districts">
+        <div class="container">
+            <div class="section-title">
+                <h2>Distritos & Famílias</h2>
+            </div>
+            <div class="districts-filter" id="districtsFilter">
+                <button class="filter-btn active" data-district="all">Todos</button>
+                <button class="filter-btn" data-district="capital">🏛️ Capital</button>
+                <button class="filter-btn" data-district="1">💎 Distrito 1</button>
+                <button class="filter-btn" data-district="2">⚔️ Distrito 2</button>
+                <button class="filter-btn" data-district="3">📡 Distrito 3</button>
+                <button class="filter-btn" data-district="4">🌊 Distrito 4</button>
+                <button class="filter-btn" data-district="5">⚡ Distrito 5</button>
+                <button class="filter-btn" data-district="6">🚂 Distrito 6</button>
+                <button class="filter-btn" data-district="7">🌲 Distrito 7</button>
+                <button class="filter-btn" data-district="8">🧵 Distrito 8</button>
+                <button class="filter-btn" data-district="9">🌾 Distrito 9</button>
+                <button class="filter-btn" data-district="10">🐄 Distrito 10</button>
+                <button class="filter-btn" data-district="11">🌽 Distrito 11</button>
+                <button class="filter-btn" data-district="12">🪨 Distrito 12</button>
+            </div>
+            <div class="district-cards" id="districtCards">
+                <!-- Capital -->
+                <div class="district-card" data-district="capital">
+                    <div class="district-header">
+                        <div class="district-emoji">🏛️</div>
+                        <div>
+                            <div class="district-name">Capital</div>
+                            <div class="district-specialty">Poder e Política</div>
+                        </div>
+                    </div>
+                    <div class="families-list">
+                        <div class="family-item">
+                            <div class="family-name">Família Snow</div>
+                            <div class="family-desc">descendentes diretos de Coriolanus Snow (tradição política)</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Crane</div>
+                            <div class="family-desc">parentes de Seneca Crane (ligados à vigilância e estratégia)</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Flickerman</div>
+                            <div class="family-desc">descendentes de Caesar Flickerman (apresentadores)</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Cartwright</div>
+                            <div class="family-desc">estilistas e designers de renome</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Luxford</div>
+                            <div class="family-desc">empresários ricos, donos de propriedades</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distrito 1 -->
+                <div class="district-card" data-district="1">
+                    <div class="district-header">
+                        <div class="district-emoji">💎</div>
+                        <div>
+                            <div class="district-name">Distrito 1</div>
+                            <div class="district-specialty">Luxo</div>
+                        </div>
+                    </div>
+                    <div class="families-list">
+                        <div class="family-item">
+                            <div class="family-name">Família Glimmer</div>
+                            <div class="family-desc">parentes da tributada</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Marvel</div>
+                            <div class="family-desc">parentes do tributo</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Jewelheart</div>
+                            <div class="family-desc">joalheiros renomados</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Aurum</div>
+                            <div class="family-desc">fabricantes de artigos de ouro</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distrito 2 -->
+                <div class="district-card" data-district="2">
+                    <div class="district-header">
+                        <div class="district-emoji">⚔️</div>
+                        <div>
+                            <div class="district-name">Distrito 2</div>
+                            <div class="district-specialty">Militar & Pedreira</div>
+                        </div>
+                    </div>
+                    <div class="families-list">
+                        <div class="family-item">
+                            <div class="family-name">Família Stone</div>
+                            <div class="family-desc">militares tradicionais</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Mason</div>
+                            <div class="family-desc">parentes distantes de Cato Mason</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Templesmith</div>
+                            <div class="family-desc">ligados à comunicação/poder</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Graven</div>
+                            <div class="family-desc">arquitetos e mestres de obras</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Varek</div>
+                            <div class="family-desc">treinadores da academia de carreira</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distrito 3 -->
+                <div class="district-card" data-district="3">
+                    <div class="district-header">
+                        <div class="district-emoji">📡</div>
+                        <div>
+                            <div class="district-name">Distrito 3</div>
+                            <div class="district-specialty">Tecnologia</div>
+                        </div>
+                    </div>
+                    <div class="families-list">
+                        <div class="family-item">
+                            <div class="family-name">Família Beetee</div>
+                            <div class="family-desc">descendentes diretos de Beetee</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Wiress</div>
+                            <div class="family-desc">parentes colaterais</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Sparks</div>
+                            <div class="family-desc">inventores de eletrônicos</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Helix</div>
+                            <div class="family-desc">especialistas em softwares e robótica</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distrito 4 -->
+                <div class="district-card" data-district="4">
+                    <div class="district-header">
+                        <div class="district-emoji">🌊</div>
+                        <div>
+                            <div class="district-name">Distrito 4</div>
+                            <div class="district-specialty">Pesca</div>
+                        </div>
+                    </div>
+                    <div class="families-list">
+                        <div class="family-item">
+                            <div class="family-name">Família Odair</div>
+                            <div class="family-desc">descendentes de Finnick Odair (vaga única, considerando a linha de Annie)</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Cresta</div>
+                            <div class="family-desc">descendentes de Annie Cresta</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Gloss & Cashmere</div>
+                            <div class="family-desc">parentes distantes</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Tideborn</div>
+                            <div class="family-desc">pescadores tradicionais</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Marinos</div>
+                            <div class="family-desc">comerciantes costeiros</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distrito 5 -->
+                <div class="district-card" data-district="5">
+                    <div class="district-header">
+                        <div class="district-emoji">⚡</div>
+                        <div>
+                            <div class="district-name">Distrito 5</div>
+                            <div class="district-specialty">Energia</div>
+                        </div>
+                    </div>
+                    <div class="families-list">
+                        <div class="family-item">
+                            <div class="family-name">Família Voltra</div>
+                            <div class="family-desc">engenheiros de usina elétrica</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Dynar</div>
+                            <div class="family-desc">especialistas em energia nuclear</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Sparksun</div>
+                            <div class="family-desc">técnicos em energia solar</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Coil</div>
+                            <div class="family-desc">reparadores de circuitos e geradores</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distrito 6 -->
+                <div class="district-card" data-district="6">
+                    <div class="district-header">
+                        <div class="district-emoji">🚂</div>
+                        <div>
+                            <div class="district-name">Distrito 6</div>
+                            <div class="district-specialty">Transporte</div>
+                        </div>
+                    </div>
+                    <div class="families-list">
+                        <div class="family-item">
+                            <div class="family-name">Família Railen</div>
+                            <div class="family-desc">condutores de trem</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Axelrod</div>
+                            <div class="family-desc">mecânicos de veículos</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Drivell</div>
+                            <div class="family-desc">motoristas de transporte pesado</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Ferren</div>
+                            <div class="family-desc">construtores de estradas e trilhos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distrito 7 -->
+                <div class="district-card" data-district="7">
+                    <div class="district-header">
+                        <div class="district-emoji">🌲</div>
+                        <div>
+                            <div class="district-name">Distrito 7</div>
+                            <div class="district-specialty">Madeira</div>
+                        </div>
+                    </div>
+                    <div class="families-list">
+                        <div class="family-item">
+                            <div class="family-name">Família Johanssen</div>
+                            <div class="family-desc">descendentes de Johanna Mason</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Timberfall</div>
+                            <div class="family-desc">lenhadores antigos</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Axeborne</div>
+                            <div class="family-desc">carpinteiros tradicionais</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distrito 8 -->
+                <div class="district-card" data-district="8">
+                    <div class="district-header">
+                        <div class="district-emoji">🧵</div>
+                        <div>
+                            <div class="district-name">Distrito 8</div>
+                            <div class="district-specialty">Têxtil</div>
+                        </div>
+                    </div>
+                    <div class="families-list">
+                        <div class="family-item">
+                            <div class="family-name">Família Loomis</div>
+                            <div class="family-desc">fabricantes de tecidos finos</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Spindle</div>
+                            <div class="family-desc">fiadores e costureiros</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Weavern</div>
+                            <div class="family-desc">tecelões habilidosos</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Buttonwell</div>
+                            <div class="family-desc">costureiros e alfaiates</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distrito 9 -->
+                <div class="district-card" data-district="9">
+                    <div class="district-header">
+                        <div class="district-emoji">🌾</div>
+                        <div>
+                            <div class="district-name">Distrito 9</div>
+                            <div class="district-specialty">Grãos</div>
+                        </div>
+                    </div>
+                    <div class="families-list">
+                        <div class="family-item">
+                            <div class="family-name">Família Kern</div>
+                            <div class="family-desc">agricultores de trigo e cevada</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Malthor</div>
+                            <div class="family-desc">donos de moinhos</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Granel</div>
+                            <div class="family-desc">comerciantes de cereais</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Oatfield</div>
+                            <div class="family-desc">produtores de aveia</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distrito 10 -->
+                <div class="district-card" data-district="10">
+                    <div class="district-header">
+                        <div class="district-emoji">🐄</div>
+                        <div>
+                            <div class="district-name">Distrito 10</div>
+                            <div class="district-specialty">Pecuária</div>
+                        </div>
+                    </div>
+                    <div class="families-list">
+                        <div class="family-item">
+                            <div class="family-name">Família Branth</div>
+                            <div class="family-desc">criadores de gado</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Corven</div>
+                            <div class="family-desc">curtidores e comerciantes de couro</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Shepard</div>
+                            <div class="family-desc">pastores e vaqueiros</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Bovaryn</div>
+                            <div class="family-desc">donos de rebanhos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distrito 11 -->
+                <div class="district-card" data-district="11">
+                    <div class="district-header">
+                        <div class="district-emoji">🌾</div>
+                        <div>
+                            <div class="district-name">Distrito 11</div>
+                            <div class="district-specialty">Agricultura</div>
+                        </div>
+                    </div>
+                    <div class="families-list">
+                        <div class="family-item">
+                            <div class="family-name">Família Rue</div>
+                            <div class="family-desc">parentes de Rue</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Thresh</div>
+                            <div class="family-desc">parentes de Thresh</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Verdant</div>
+                            <div class="family-desc">agricultores respeitados</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Harlowe</div>
+                            <div class="family-desc">coletores tradicionais</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Orchard</div>
+                            <div class="family-desc">cultivadores de pomares</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distrito 12 -->
+                <div class="district-card" data-district="12">
+                    <div class="district-header">
+                        <div class="district-emoji">🪨</div>
+                        <div>
+                            <div class="district-name">Distrito 12</div>
+                            <div class="district-specialty">Mineração</div>
+                        </div>
+                    </div>
+                    <div class="families-list">
+                        <div class="family-item">
+                            <div class="family-name">Família Mellark Everdeen</div>
+                            <div class="family-desc">descendentes diretos de Katniss e Peeta</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Hawthorne</div>
+                            <div class="family-desc">descendentes diretos de Gale</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Abernathy</div>
+                            <div class="family-desc">descendentes diretos de Haymitch</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Trinket</div>
+                            <div class="family-desc">parentes distantes de Effie Trinket</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Baird</div>
+                            <div class="family-desc">parentes distantes de Lucy Gray</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Ironshard</div>
+                            <div class="family-desc">ferreiros e mineiros tradicionais</div>
+                        </div>
+                        <div class="family-item">
+                            <div class="family-name">Família Coalden</div>
+                            <div class="family-desc">comerciantes de carvão</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container" style="margin-top: 40px; text-align: center;">
+                <p>Prefira famílias oficiais desta lista, a criação de novas famílias é permitida apenas mediante aprovação de ficha.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signup Section -->
+    <section id="signup">
+        <div class="container">
+            <div class="section-title">
+                <h2>Inscrições</h2>
+            </div>
+            <div class="container" style="text-align: center; margin-bottom: 40px;">
+                <p>Em breve abriremos a Colheita. Prepare sua ficha desde já.</p>
+                <a href="#" class="btn btn-primary btn-disabled">Abriremos em breve</a>
+            </div>
+            <div class="signup-form">
+                <h3 style="text-align: center; margin-bottom: 30px;">Campos da Ficha</h3>
+                <div class="form-group">
+                    <label>Informações Básicas</label>
+                    <p>Nome do personagem, idade, gênero, distrito/capital, família escolhida (ou nova), ocupação.</p>
+                </div>
+                <div class="form-group">
+                    <label>História e Personalidade</label>
+                    <p>História (faça algo pequeno para facilitar a aprovação das fichas de forma célere), motivações, defeitos e virtudes.</p>
+                </div>
+                <div class="form-group">
+                    <label>Habilidades</label>
+                    <p>Habilidades (3) e Fraquezas (2).</p>
+                </div>
+                <div class="form-group">
+                    <label>Disponibilidade</label>
+                    <p>Disponibilidade semanal + fuso horário.</p>
+                </div>
+                <div class="form-group">
+                    <label>Concordância</label>
+                    <p>Concordância com regras e conteúdo sensível (checkbox).</p>
+                </div>
+                <div class="form-note">
+                    <p>As inscrições serão abertas em breve. Fique atento aos nossos canais para mais informações.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>FAQ</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">Preciso ter experiência?</div>
+                    <div class="faq-answer">Não. Haverá guia e suporte total da administração para novos jogadores.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Onde acontece o RPG?</div>
+                    <div class="faq-answer">Exclusivamente no Discord, com canais específicos para cada distrito, arena e interações.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Quantos tributos participarão?</div>
+                    <div class="faq-answer">2 por distrito (1 homem e 1 mulher) — totalizando 24 tributos no massacre.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Posso ser da Capital?</div>
+                    <div class="faq-answer">Sim, com papéis políticos/sociais, mas não como tributo (a menos em edições especiais).</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Posso criar minha própria família?</div>
+                    <div class="faq-answer">Sim, com aprovação da staff. A história deve ser coerente com o universo e distrito.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Como funcionam as mortes?</div>
+                    <div class="faq-answer">Permanentes dentro da temporada. Personagens mortos saem do jogo, mas podem criar novos para próxima edição.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Posso voltar depois de morrer?</div>
+                    <div class="faq-answer">Sim, em novas edições ou com novo personagem (se houver vagas disponíveis).</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Quais os horários das atividades?</div>
+                    <div class="faq-answer">A combinar; eventos principais serão anunciados com antecedência para acomodar diferentes fusos.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Como são decididos os vencedores?</div>
+                    <div class="faq-answer">Por desempenho narrativo, estratégia e sorte nos testes. A staff avalia o conjunto da participação.</div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <img src="rn.png" alt="Jogos Vorazes: O Renascimento" class="footer-logo">
+            <div class="footer-links">
+                <a href="#hero">Início</a>
+                <a href="#about">O RPG</a>
+                <a href="#massacre">Massacre 76</a>
+                <a href="#how-it-works">Como Funciona</a>
+                <a href="#rules">Regras</a>
+                <a href="#districts">Distritos</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            </div>
+            <div class="copyright">
+                <p>Jogos Vorazes: O Renascimento é um projeto apenas para diversão, sem fins lucrativos. Não afiliado a Suzanne Collins, Lionsgate ou parceiros oficiais.</p>
+                <p>© 2025 - Todos os direitos dos livros e filmes pertencem aos seus respectivos donos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                if (this.getAttribute('href') === '#') return;
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // Districts Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const districtCards = document.querySelectorAll('.district-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const district = btn.dataset.district;
+                
+                // Show all cards if 'all' is selected
+                if (district === 'all') {
+                    districtCards.forEach(card => {
+                        card.style.display = 'block';
+                    });
+                } else {
+                    // Hide all cards first
+                    districtCards.forEach(card => {
+                        card.style.display = 'none';
+                    });
+                    
+                    // Show cards matching the selected district
+                    document.querySelectorAll(`.district-card[data-district="${district}"]`).forEach(card => {
+                        card.style.display = 'block';
+                    });
+                }
+            });
+        });
+
+        // FAQ Accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                // Toggle active class on question
+                question.classList.toggle('active');
+                
+                // Get the answer element
+                const answer = question.nextElementSibling;
+                
+                // Toggle the answer visibility
+                answer.classList.toggle('open');
+                
+                // Close other open answers
+                faqQuestions.forEach(q => {
+                    if (q !== question && q.classList.contains('active')) {
+                        q.classList.remove('active');
+                        q.nextElementSibling.classList.remove('open');
+                    }
+                });
+            });
+        });
+
+        // Initialize - show all districts by default
+        document.querySelector('.filter-btn[data-district="all"]').click();
+    </script>
+</body>
+</html>
